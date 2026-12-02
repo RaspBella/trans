@@ -11,21 +11,21 @@ a:hover {
   background-color: cyan;
 }
 
-ul {
+ul.nav {
   list-style-type: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
 }
 
-ul li {
+ul.nav li {
   float: left;
 }
 
-ul li a {
+ul.nav li a {
   display: block;
   text-align: center;
-  padding: 1em .5em;
+  padding: 1em;
   text-decoration: none;
 }
 
@@ -39,4 +39,23 @@ table {
 
 th, td {
   padding: 0.25em;
+}
+
+.tags {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag {
+}
+
+.tagtext {
+  visibility: hidden;
+  position: absolute;
+}
+
+.tag:hover .tagtext {
+  visibility: visible;
+  position: relative;
 }
