@@ -68,25 +68,6 @@ static void bus_json(FILE *fp, const struct trans_bus b) {
   fprintf(fp, "}");
 }
 
-static void train_json(FILE *fp, const struct trans_train t) {
-  fprintf(fp, "\"train\":\"%s\"", t.id);
-}
-
-static void ferry_json(FILE *fp, const struct trans_ferry f) {
-  fprintf(
-    fp,
-    "\"ferry\":{"
-    "\"op\":\"%s\","
-    "\"dep\":\"%s\"}",
-    f.op,
-    f.dep
-  );
-}
-
-static void plane_json(FILE *fp, const struct trans_plane p) {
-  fprintf(fp, "\"plane\":\"%s\"", p.number);
-}
-
 static void trans_json(FILE *fp, const struct trans t) {
   fprintf(
     fp,
@@ -104,17 +85,24 @@ static void trans_json(FILE *fp, const struct trans t) {
       break;
 
     case TRANS_TRAIN:
-      train_json(fp, t.as.train);
+      fprintf(fp, "\"train\":\"%s\"", t.as.train.id);
 
       break;
 
     case TRANS_FERRY:
-      ferry_json(fp, t.as.ferry);
+      fprintf(
+        fp,
+        "\"ferry\":{"
+        "\"op\":\"%s\","
+        "\"dep\":\"%s\"}",
+        t.as.ferry.op,
+        t.as.ferry.dep
+      );
 
       break;
 
     case TRANS_PLANE:
-      plane_json(fp, t.as.plane);
+      fprintf(fp, "\"plane\":\"%s\"", t.as.plane.number);
 
       break;
   }

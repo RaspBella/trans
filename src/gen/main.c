@@ -1,37 +1,14 @@
 #include <trans/trans.h>
-#include <sys/types.h>
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
+#include <gen/helpers.h>
 #include <gen/html.h>
 #include <gen/json.h>
 
-pid_t die_on_error_fork(void) {
-  pid_t p = fork();
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <dlfcn.h>
 
-  if (p < 0) {
-    perror("Fork failed");
-
-    exit(EXIT_FAILURE);
-  }
-
-  return p;
-}
-
-FILE *die_on_error_fopen(const char *path, const char *mode) {
-  FILE *fp = fopen(path, mode);
-
-  if (!fp) {
-    fprintf(stderr, "Couldn't open: %s\n", path);
-
-    exit(EXIT_FAILURE);
-  }
-
-  return fp;
-}
-
-void write_data(const char *filename, void (*fn)(FILE *fp)) {
+static void write_data(const char *filename, void (*fn)(FILE *fp)) {
   FILE *fp = die_on_error_fopen(filename, "w");
 
   fn(fp);
@@ -39,7 +16,7 @@ void write_data(const char *filename, void (*fn)(FILE *fp)) {
   fclose(fp);
 }
 
-void write_routes(const char *filename, size_t count, const struct route *routes[], void (*fn)(FILE*, size_t, const struct route*[])) {
+static void write_routes(const char *filename, size_t count, const struct route *routes[], void (*fn)(FILE*, size_t, const struct route*[])) {
   FILE *fp = die_on_error_fopen(filename, "w");
 
   fn(fp, count, routes);
@@ -47,7 +24,7 @@ void write_routes(const char *filename, size_t count, const struct route *routes
   fclose(fp);
 }
 
-void write_route(const char *filename, const char *prev, const struct route *route, const char *next, void (*fn)(FILE*, const char *prev, const struct route*, const char *next)) {
+static void write_route(const char *filename, const char *prev, const struct route *route, const char *next, void (*fn)(FILE*, const char *prev, const struct route*, const char *next)) {
   FILE *fp = die_on_error_fopen(filename, "w");
 
   fn(fp, prev, route, next);
@@ -55,9 +32,28 @@ void write_route(const char *filename, const char *prev, const struct route *rou
   fclose(fp);
 }
 
+void *gb_nr;
+void *iata;
+
+void cleanup(void) {
+  if (gb_nr) {
+    dlclose(gb_nr);
+  }
+
+  if (iata) {
+    dlclose(iata);
+  }
+}
+
 int main(void) {
   extern const struct route *routes[];
   extern const size_t route_count;
+
+  atexit(cleanup);
+
+  gb_nr = die_on_error_dlopen("./gb_nr.so", RTLD_LAZY);
+
+  iata = die_on_error_dlopen("./iata.so", RTLD_LAZY);
 
   if (die_on_error_fork()) {
     for (size_t i = 0; i < route_count; ++i) {

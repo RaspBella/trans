@@ -119,24 +119,8 @@ static void bus_html(FILE *fp, const char *from, const char *to, struct trans_bu
 }
 
 static void train_html(FILE *fp, const char *iso, const char *from, const char *to, const struct trans_train t) {
-  void *handle = dlopen("./gb_nr.so", RTLD_LAZY);
-
-  if (!handle) {
-    fprintf(stderr, "Error: %s\n", dlerror());
-
-    exit(EXIT_FAILURE);
-  }
-
-  char symbol[] = "crs_gb_nr_???";
-
-  memcpy(&symbol[sizeof("crs_gb_nr")], from, 3);
-  char **from_name = dlsym(handle, symbol);
-
-  memcpy(&symbol[sizeof("crs_gb_nr")], to, 3);
-  char **to_name = dlsym(handle, symbol);
-
-  assert(from_name);
-  assert(to_name);
+  const char *from_name = train_station(from);
+  const char *to_name = train_station(to);
 
   fprintf(
     fp,
@@ -147,14 +131,12 @@ static void train_html(FILE *fp, const char *iso, const char *from, const char *
     ", "
     "<a href=\""RTT_FMT"\">rtt</a>"
     ")</td>",
-    *from_name, from,
-    *to_name, to,
+    from_name, from,
+    to_name, to,
     t.id,
     TRAINSPLIT_FMT_ARG(t.id, iso),
     RTT_FMT_ARG(t.id, iso)
   );
-
-  dlclose(handle);
 }
 
 static void ferry_html(FILE *fp, const char *from, const char *to, const struct trans_ferry f) {
@@ -170,36 +152,18 @@ static void ferry_html(FILE *fp, const char *from, const char *to, const struct 
 }
 
 static void plane_html(FILE *fp, const char *from, const char *to, const struct trans_plane p) {
-  void *handle = dlopen("./iata.so", RTLD_LAZY);
-
-  if (!handle) {
-    fprintf(stderr, "Error: %s\n", dlerror());
-
-    exit(EXIT_FAILURE);
-  }
-
-  char symbol[] = "crs_iata_???";
-
-  memcpy(&symbol[sizeof("crs_iata")], from, 3);
-  char **from_name = dlsym(handle, symbol);
-
-  memcpy(&symbol[sizeof("crs_iata")], to, 3);
-  char **to_name = dlsym(handle, symbol);
-
-  assert(from_name);
-  assert(to_name);
+  const char *from_name = airport(from);
+  const char *to_name = airport(to);
 
   fprintf(
     fp,
     "<td>%s(%s)</td>"
     "<td>%s(%s)</td>"
     "<td>%s</td>",
-    *from_name, from,
-    *to_name, to,
+    from_name, from,
+    to_name, to,
     p.number
   );
-
-  dlclose(handle);
 }
 
 static void trans_html(FILE *fp, size_t number, const char *iso, const struct trans t) {
