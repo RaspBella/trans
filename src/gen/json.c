@@ -111,7 +111,7 @@ static void trans_json(FILE *fp, const struct trans t) {
 }
 
 static void route_json(FILE *fp, const struct route *r) {
-  fprintf(fp, "\"%s\":{\"info\":%x", r->iso, r->info.tag);
+  fprintf(fp, "\"%s\":{\"info\":0x%u", r->iso, r->info.tag);
 
   if (r->count) {
     fprintf(
