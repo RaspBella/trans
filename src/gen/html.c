@@ -1,8 +1,110 @@
 #include <gen/html.h>
-#include <assert.h>
-#include <stdlib.h>
+#include <gen/helpers.h>
+
 #include <string.h>
-#include <dlfcn.h>
+
+#define WCA_FMT "https://www.worldcubeassociation.org/competitions/%s"
+
+static const char *train_station(const char *crs) {
+  extern void *gb_nr;
+
+  char symbol[] = "crs_gb_nr_???";
+
+  memcpy(&symbol[sizeof("crs_gb_nr")], crs, 3);
+
+  return *(char**)die_on_error_dlsym(gb_nr, symbol);
+}
+
+static const char *airport(const char *crs) {
+  extern void *iata;
+
+  char symbol[] = "crs_iata_???";
+
+  memcpy(&symbol[sizeof("crs_iata")], crs, 3);
+
+  return *(char **)die_on_error_dlsym(iata, symbol);
+}
+
+static void trans(FILE *fp, enum trans_type t, const char *s) {
+  switch (t) {
+    case TRANS_BUS:
+    case TRANS_FERRY:
+      fprintf(fp, "%s", s);
+
+      break;
+
+    case TRANS_TRAIN:
+      fprintf(fp, "%s(%s)", train_station(s), s);
+
+      break;
+
+    case TRANS_PLANE:
+      fprintf(fp, "%s(%s)", airport(s), s);
+
+      break;
+  }
+}
+
+static void info(FILE *fp, const struct route *r) {
+  if (r->info.tag) {
+    fprintf(fp, "<ul class=\"tags\">");
+
+    if (r->info.tag & SINGLE && r->count) {
+      const struct trans first = r->items[0];
+      const struct trans last = r->items[r->count - 1];
+
+      fprintf(
+        fp,
+        "<li>"
+        "<div class=\"tag\">Single"
+        "<span class=\"tagtext\">: "
+      );
+
+      trans(fp, first.type, first.from);
+
+      fprintf(fp, "->");
+
+      trans(fp, last.type, last.to);
+
+      fprintf(
+        fp,
+        "</span>"
+        "</div>"
+        "</li>"
+      );
+    }
+
+    if (r->info.tag & WCA) {
+      fprintf(
+        fp,
+        "<li>"
+        "<div class=\"tag\">WCA"
+        "<span class=\"tagtext\">: "
+        "<a class=\"tag\" href=\""WCA_FMT"\">%s</a>"
+        "</span>"
+        "</div>"
+        "</li>",
+        r->info.wca, r->info.wca
+      );
+    }
+
+    if (r->info.tag & EXTRA) {
+      fprintf(
+        fp,
+        "<li>"
+        "<div class=\"tag\">Extra"
+        "<span class=\"tagtext\">: "
+        "%s"
+        "</span>"
+        "</div>"
+        "</li>",
+        r->info.extra
+      );
+    }
+
+    fprintf(fp, "</ul>");
+  }
+}
 
 void index_html(FILE *fp, size_t count, const struct route *routes[]) {
   fprintf(
@@ -30,11 +132,17 @@ void index_html(FILE *fp, size_t count, const struct route *routes[]) {
       "<tr>"
       "<td>%zu</td>"
       "<td><a href=\"%s\">%s</a></td>"
-      "<td>%s</td>"
-      "</tr>",
+      "<td>",
       i + 1,
-      routes[i]->iso, routes[i]->iso,
-      routes[i]->info ? routes[i]->info : ""
+      routes[i]->iso, routes[i]->iso
+    );
+
+    info(fp, routes[i]);
+
+    fprintf(
+      fp,
+      "</td>"
+      "</tr>"
     );
   }
 
@@ -227,9 +335,7 @@ void route_index_html(FILE *fp, const char *prev, const struct route *route, con
     );
   }
 
-  if (route->info) {
-    fprintf(fp, "<h1>%s</h1>", route->info);
-  }
+  info(fp, route);
 
   if (route->count) {
     fprintf(

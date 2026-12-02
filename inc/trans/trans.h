@@ -26,9 +26,24 @@ struct trans {
   } as;
 };
 
+enum {
+  AUTO = 0 << 0,
+  SINGLE = 1 << 1,
+  WCA = 1 << 2,
+  EXTRA = 1 << 3,
+};
+
+struct info {
+  unsigned int tag;
+  const char *wca;
+  const char *extra;
+};
+
+#define INFO(TAG, ...) { .tag = TAG, __VA_ARGS__ }
+
 struct route {
   const char iso[11];
-  const char *info;
+  const struct info info;
   const size_t count;
   const struct trans items[];
 };

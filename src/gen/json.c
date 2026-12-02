@@ -111,14 +111,12 @@ static void trans_json(FILE *fp, const struct trans t) {
 }
 
 static void route_json(FILE *fp, const struct route *r) {
-  fprintf(fp, "\"%s\":", r->iso);
+  fprintf(fp, "\"%s\":{\"info\":%x", r->iso, r->info.tag);
 
   if (r->count) {
     fprintf(
       fp,
-      "{\"info\":\"%s\","
-      "\"items\":[",
-      r->info
+      ",\"items\":["
     );
 
     trans_json(fp, r->items[0]);
@@ -129,12 +127,10 @@ static void route_json(FILE *fp, const struct route *r) {
       trans_json(fp, r->items[i]);
     }
 
-    fprintf(fp, "]}");
+    fprintf(fp, "]");
   }
 
-  else {
-    fprintf(fp, "\"%s\"", r->info);
-  }
+  fprintf(fp, "}");
 }
 
 void routes_index_json(FILE *fp, size_t count, const struct route *routes[]) {
