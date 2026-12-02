@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to Ayr from Crewe",
+  INFO(SINGLE),
   train("W34206", "CRE", "GLC"),
   train("L87376", "GLC", "AYR"),
   bt(BT_JOURNEY, 896093027, "Wellington Square", "Greenan Way"),

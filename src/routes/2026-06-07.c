@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Edinburgh Zoo trip :3",
+  INFO(EXTRA, .extra = "Edinburgh Zoo trip :3"),
   bus("Lothian Country", "X18", "Bathgate", "Edinburgh Zoo"),
   bus("Scottish City Link", "900", "Edinburgh Zoo", "Edinburgh Bus Station"),
   bt(BT_JOURNEY, 892627849, "Edinburgh", "Dunfermline"),

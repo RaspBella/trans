@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Halloween Hangout :3",
+  INFO(SINGLE|EXTRA, .extra = "Halloween Hangout :3"),
   train("W68966", "BHG", "EDP"),
   train("W68970", "EDP", "EDB"),
   train("W83664", "EDB", "BSU"),

@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "GIC and Museum hangout",
+  INFO(EXTRA, .extra = "GIC and Museum hangout"),
   bt(BT_JOURNEY, 930395647, "Bathgate", "Haymarket"),
   bt(BT_JOURNEY, 930438704, "Haymarket", "GIC"),
   bus("Lothian City", "12", "GIC", "August_21"),

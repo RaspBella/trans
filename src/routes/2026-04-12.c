@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Leeds Spring 2026 Day 2, then leave Leeds",
+  INFO(SINGLE|WCA, .wca = "LeedsSpring2026"),
   train("C75313", "LDS", "EDB"),
-  bt(BT_TRIP, 608810365, "Waverley Steps", "Bathgate"),
+  bus("Lothian Country", "X18", "Waverley Steps", "Bathgate"),
 )

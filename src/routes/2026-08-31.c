@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Leave Birmingham",
+  INFO(SINGLE),
   train("W00348", "UNI", "BHM"),
   train("W34046", "BHM", "GLC"),
   train("C15432", "GLC", "PTK"),

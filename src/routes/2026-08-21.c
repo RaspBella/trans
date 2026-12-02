@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to York for York Summer 2026",
+  INFO(SINGLE|WCA, .wca = "YorkSummer2026"),
   bt(BT_JOURNEY, 925463576, "Bathgate", "Haymarket"),
   bus("Lothian City", "31", "Haymarket", "Princes Street"),
   bus("Lothian City", "3", "South Bridge", "August_21"),

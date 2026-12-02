@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Leave Weston-super-Mare",
+  INFO(SINGLE),
   train("G14897", "WSM", "BRI"),
   train("G01064", "BRI", "EDB"),
 )

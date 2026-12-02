@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to Dunfermline Via Glasgow from Crewe with Kirsty :3",
+  INFO(SINGLE|EXTRA, .extra = "With Kirsty :3"),
   train("W34206", "CRE", "WGN"),
   train("W34254", "WGN", "GLC"),
   train("L87962", "GLQ", "HYM"),

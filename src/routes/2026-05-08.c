@@ -1,4 +1,4 @@
 ROUTE(
-  .info = "Go to Crewe Via Glasgow for Manchester Megaminx Day 2026 with Kirsty :3",
+  INFO(SINGLE|WCA|EXTRA, .wca = "ManchesterMegaminxDay2026", .extra = "With Kirsty :3"),
   train("W02480", "GLC", "CRE"),
 )

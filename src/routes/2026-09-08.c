@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to BG from Fionnphort",
+  INFO(SINGLE|EXTRA, .extra = "BG"),
   bus("West Coast Motors", "96", "Fionnphort", "Craignure"),
   ferry("Caledonian MacBrayne", "11:05", "Craignure", "Oban"),
   bt(BT_JOURNEY, 933199722, "Oban", "Haymarket"),

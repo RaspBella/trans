@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to Stirling from London, then Dunfermline, then Bathgate",
+  INFO(SINGLE),
   train("Y14756", "EUS", "STG"),
   bt(BT_JOURNEY, 963957727, "Stirling", "Dunfermline"),
   bt(BT_JOURNEY, 964079359, "Dunfermline", "Ferrytoll"),

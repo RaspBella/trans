@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Falkirk Autumn 2026 Day 1",
+  INFO(WCA, .wca = "FalkirkAutumn2026"),
   bt(BT_JOURNEY, 950448233, "Dunfermline", "Larbert Forth Valley Royal Hospital"),
   bt(BT_TRIP, 654461857, "Larbert Forth Valley Royal Hospital", "Falkirk Asda"),
   bt(BT_TRIP, 654461075, "Melville Street", "Charing Cross"),

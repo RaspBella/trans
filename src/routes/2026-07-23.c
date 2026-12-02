@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Lunch and Whitburn Party :3",
+  INFO(EXTRA, .extra = "Lunch and Whitburn Party :3"),
   train("W68988", "BHG", "EDB"),
   bt(BT_JOURNEY, 912882203, "South Bridge", "Cameratiks"),
   bus("Lothian City", "11", "Cameratiks", "Usherhall"),

@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to Dunfermline for Falkirk Autumn 2026",
+  INFO(SINGLE|WCA, .wca = "FalkirkAutumn2026"),
   bt(BT_TRIP, 654421389, "Bathgate", "Lochend Road"),
   bt(BT_JOURNEY, 950168242, "Lochend Road", "Ferrytoll"),
   bt(BT_JOURNEY, 950163989, "Ferrytoll", "Dunfermline"),

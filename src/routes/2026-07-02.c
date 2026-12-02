@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Cooking, Roslin Glen, and post Vada hangout :3",
+  INFO(EXTRA, .extra = "Cooking, Roslin Glen, and post Vada hangout :3"),
   train("W69953", "BHG", "EDB"),
   bt(BT_JOURNEY, 903662398, "Princes Street", "North Werber Park"),
   bus("Lothian City", "37", "North Werber Park", "Charles Wilson Avenue"),

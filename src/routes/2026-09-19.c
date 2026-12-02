@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Manchester September 2026, then go to Carlisle",
+  INFO(SINGLE|WCA, .wca = "ManchesterSeptember2026"),
   train("W83681", "BHG", "HYM"),
   train("W84897", "HYM", "MAN"),
   bt(BT_JOURNEY, 938066429, "Piccadilly", "Plymouth Grove"),

@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Leave Crewe Via Glasgow, then go to BG after trying to teach Maya how to solve a Rubik's cube",
+  INFO(SINGLE|EXTRA, .extra = "Try teach Maya 3x3, and BG"),
   train("W34206", "CRE", "GLC"),
   train("W69015", "GLQ", "BHG"),
   bt(BT_JOURNEY, 888230979, "Bathgate", "Edinburgh"),

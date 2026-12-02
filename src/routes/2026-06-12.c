@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to Crewe Via Glasgow for Manchester CL Third 2026",
+  INFO(SINGLE|WCA, .wca = "ManchesterCLThird2026"),
   bt(BT_JOURNEY, 894823626, "Bathgate", "Haymarket"),
   bt(BT_JOURNEY, 894861137, "Haymarket", "Princes Street"),
   bt(BT_JOURNEY, 894874619, "Princes Street", "August_21"),

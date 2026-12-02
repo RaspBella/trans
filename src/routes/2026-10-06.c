@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "BG on trip to Duncan Place",
+  INFO(EXTRA, .extra = "BG on trip to Duncan Place"),
   bt(BT_JOURNEY, 945627925, "Bathgate", "George Street"),
   bus("Lothian City", "1", "Princes Street Scott Momument", "Academy Park"),
   bt(BT_JOURNEY, 945720746, "Duke Street", "Kirkgate Centre"),

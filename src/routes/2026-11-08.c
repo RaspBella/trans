@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Day out in Cardiff",
+  INFO(AUTO),
   train("W43709", "RIA", "BGN"),
   train("G38992", "BGN", "CDF"),
   train("G38853", "CDF", "BGN"),

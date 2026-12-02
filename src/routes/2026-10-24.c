@@ -1,4 +1,4 @@
 ROUTE(
-  .info = "Plymouth Autumn 2026 Day 1",
+  INFO(WCA, .wca = "PlymouthAutumn2026"),
   bt(BT_JOURNEY, 953875567, "YMCA", "City Centre"),
 )

@@ -1,4 +1,4 @@
 ROUTE(
-  .info = "Wiltshire December 2026 Day 2, then leave",
+  INFO(SINGLE|WCA, .wca = "WiltshireWinter2026"),
   train("C01071", "EUS", "EDB"),
 )

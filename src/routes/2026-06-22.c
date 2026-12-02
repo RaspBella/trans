@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Leave Wakefield Via Leeds, York, and Newcastle",
+  INFO(SINGLE),
   train("G89902", "WKF", "LDS"),
   train("G16356", "LDS", "YRK"),
   train("G80203", "YRK", "NCL"),

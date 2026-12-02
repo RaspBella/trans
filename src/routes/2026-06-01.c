@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to Burger Island from Crewe Via Glasgow, then Dunfermline, then Bathgate",
+  INFO(SINGLE|EXTRA, .extra = "Meet up with Kirsty :3 and visit Burger Island"),
   train("W34206", "CRE", "GLC"),
   train("L87904", "GLQ", "HYM"),
   train("W69664", "HYM", "BTS"),

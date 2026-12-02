@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "York Summer 2026 Day 2, then go Dunfermline",
+  INFO(SINGLE|WCA, .wca = "YorkSummer2026"),
   train("G85401", "YRK", "POP"),
   train("C32247", "POP", "YRK"),
   train("G15914", "YRK", "NCL"),

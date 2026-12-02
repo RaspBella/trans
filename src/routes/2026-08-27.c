@@ -1,5 +1,5 @@
 ROUTE(
-  .info = "Go to Birmingham Via Carlisle and Stafford for UKC",
+  INFO(SINGLE|WCA, .wca = "KewbzUKChampionship2026"),
   train("W83689", "BHG", "HYM"),
   train("W34265", "HYM", "CAR"),
   train("C01365", "CAR", "STA"),
