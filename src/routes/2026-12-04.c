@@ -5,4 +5,5 @@ ROUTE(
   train("C32723", "NCL", "BLO"),
   train("C32735", "BLO", "MCE"),
   train("C32739", "MCE", "DOT"),
+  train("C32750", "DOT", "NCL"),
 )
