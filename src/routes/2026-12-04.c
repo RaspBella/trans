@@ -6,4 +6,5 @@ ROUTE(
   train("C32735", "BLO", "MCE"),
   train("C32739", "MCE", "DOT"),
   train("C32750", "DOT", "NCL"),
+  bt(BT_JOURNEY, 972125579, "Newcastle Station", "Dilston Road"),
 )
