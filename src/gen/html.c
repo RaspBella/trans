@@ -1,29 +1,23 @@
-#include <gen/html.h>
-#include <gen/helpers.h>
-
+#include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
+#include <helpers.h>
+#include <trans/trans.h>
+
+#define OPEN "<!DOCTYPE html><html lang=\"en\">"
+#define TITLE(TITLE) "<title>"TITLE"</title>"
+#define HEAD(TITLE) "<head>" \
+    TITLE \
+    "<link rel=\"stylesheet\" href=\"/main.css\">" \
+    "<meta charset=\"UTF-8\">" \
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">" \
+    "<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/favicon/apple-touch-icon.png\">" \
+    "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon/favicon-32x32.png\">" \
+    "<link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/favicon/favicon-16x16.png\">" \
+    "<link rel=\"manifest\" href=\"/favicon/site.webmanifest\">" \
+    "</head>"
 
 #define WCA_FMT "https://www.worldcubeassociation.org/competitions/%s"
-
-static const char *train_station(const char *crs) {
-  extern void *gb_nr;
-
-  char symbol[] = "crs_gb_nr_???";
-
-  memcpy(&symbol[sizeof("crs_gb_nr")], crs, 3);
-
-  return *(char**)die_on_error_dlsym(gb_nr, symbol);
-}
-
-static const char *airport(const char *crs) {
-  extern void *iata;
-
-  char symbol[] = "crs_iata_???";
-
-  memcpy(&symbol[sizeof("crs_iata")], crs, 3);
-
-  return *(char **)die_on_error_dlsym(iata, symbol);
-}
 
 static void trans(FILE *fp, enum trans_type t, const char *s) {
   switch (t) {
@@ -53,12 +47,7 @@ static void info(FILE *fp, const struct route *r) {
       const struct trans first = r->items[0];
       const struct trans last = r->items[r->count - 1];
 
-      fprintf(
-        fp,
-        "<li>"
-        "<div class=\"tag\">Single"
-        "<span class=\"tagtext\">: "
-      );
+      fprintf(fp, "<li><div class=\"tag\">Single<span class=\"tagtext\">: ");
 
       trans(fp, first.type, first.from);
 
@@ -66,12 +55,7 @@ static void info(FILE *fp, const struct route *r) {
 
       trans(fp, last.type, last.to);
 
-      fprintf(
-        fp,
-        "</span>"
-        "</div>"
-        "</li>"
-      );
+      fprintf(fp, "</span></div></li>");
     }
 
     if (r->info.tag & WCA) {
@@ -81,9 +65,7 @@ static void info(FILE *fp, const struct route *r) {
         "<div class=\"tag\">WCA"
         "<span class=\"tagtext\">: "
         "<a class=\"tag\" href=\""WCA_FMT"\">%s</a>"
-        "</span>"
-        "</div>"
-        "</li>",
+        "</span></div></li>",
         r->info.wca, r->info.wca
       );
     }
@@ -95,9 +77,7 @@ static void info(FILE *fp, const struct route *r) {
         "<div class=\"tag\">Extra"
         "<span class=\"tagtext\">: "
         "%s"
-        "</span>"
-        "</div>"
-        "</li>",
+        "</span></div></li>",
         r->info.extra
       );
     }
@@ -106,27 +86,27 @@ static void info(FILE *fp, const struct route *r) {
   }
 }
 
-void index_html(FILE *fp, size_t count, const struct route *routes[]) {
+static void home_page(void) {
+  extern const struct route *routes[];
+  extern const size_t route_count;
+
+  FILE *fp = die_on_error_fopen("docs/index.html", "w");
+
   fprintf(
     fp,
-    "<!DOCTYPE html>"
-    "<html lang=\"en\">"
-    HTML_HEAD(HTML_TITLE("transportation - RaspBella"))
-    "<body>"
-    "<ul class=\"nav\">"
+    OPEN HEAD(TITLE("transportation - RaspBella"))
+    "<body><ul class=\"nav\">"
     "<li><a href=\"db\">db</a></li>"
     "<li><a href=\"tww\">tww</a></li>"
     "<li id=\"day\" style=\"display:none;\"></li>"
-    "</ul>"
-    "<table>"
-    "<tr>"
+    "</ul><table><tr>"
     "<th>#</th>"
     "<th>Date</th>"
     "<th>Info</th>"
     "</tr>"
   );
 
-  for (size_t i = 0; i < count; ++i) {
+  for (size_t i = 0; i < route_count; ++i) {
     fprintf(
       fp,
       "<tr>"
@@ -139,18 +119,12 @@ void index_html(FILE *fp, size_t count, const struct route *routes[]) {
 
     info(fp, routes[i]);
 
-    fprintf(
-      fp,
-      "</td>"
-      "</tr>"
-    );
+    fprintf(fp, "</td></tr>");
   }
 
   fprintf(
     fp,
-    "</table>"
-    "</body>"
-    "<script>"
+    "</table></body><script>"
     "fetch('/db/routes')"
     ".then(res => res.json())"
     ".then(data => {"
@@ -158,29 +132,24 @@ void index_html(FILE *fp, size_t count, const struct route *routes[]) {
     "if (Object.hasOwn(data, today)) {"
     "day.innerHTML=`<a href=\"${today}\">r = ${today}</a>`;"
     "day.style.display=\"inline\";"
-    "}"
-    "else {"
+    "}else {"
     "const next = Object.keys(data)"
     ".filter((day) => day > today)"
     ".sort();"
     "if (next.length > 0) {"
     "day.innerHTML=`<a href=\"${next[0]}\">r = ${next[0]}</a>`;"
     "day.style.display=\"inline\";"
-    "}"
-    "else {"
+    "}else {"
     "const prev = Object.keys(data)"
     ".filter((day) => day < today)"
     ".sort();"
     "if (prev.length > 0) {"
     "day.innerHTML=`<a href=\"${prev[prev.length - 1]}\">r = ${prev[prev.length - 1]}</a>`;"
     "day.style.display=\"inline\";"
-    "}"
-    "}"
-    "}"
-    "});"
-    "</script>"
-    "</html>"
+    "}}}});</script></html>"
   );
+
+  fclose(fp);
 }
 
 static void bus_html(FILE *fp, const char *from, const char *to, struct trans_bus b) {
@@ -227,9 +196,6 @@ static void bus_html(FILE *fp, const char *from, const char *to, struct trans_bu
 }
 
 static void train_html(FILE *fp, const char *iso, const char *from, const char *to, const struct trans_train t) {
-  const char *from_name = train_station(from);
-  const char *to_name = train_station(to);
-
   fprintf(
     fp,
     "<td>%s(%s)</td>"
@@ -239,8 +205,8 @@ static void train_html(FILE *fp, const char *iso, const char *from, const char *
     ", "
     "<a href=\""RTT_FMT"\">rtt</a>"
     ")</td>",
-    from_name, from,
-    to_name, to,
+    train_station(from), from,
+    train_station(to), to,
     t.id,
     TRAINSPLIT_FMT_ARG(t.id, iso),
     RTT_FMT_ARG(t.id, iso)
@@ -260,21 +226,18 @@ static void ferry_html(FILE *fp, const char *from, const char *to, const struct 
 }
 
 static void plane_html(FILE *fp, const char *from, const char *to, const struct trans_plane p) {
-  const char *from_name = airport(from);
-  const char *to_name = airport(to);
-
   fprintf(
     fp,
     "<td>%s(%s)</td>"
     "<td>%s(%s)</td>"
     "<td>%s</td>",
-    from_name, from,
-    to_name, to,
+    airport(from), from,
+    airport(to), to,
     p.number
   );
 }
 
-static void trans_html(FILE *fp, size_t number, const char *iso, const struct trans t) {
+static void trans_html(FILE *fp, const size_t number, const char *iso, const struct trans t) {
   fprintf(fp, "<tr><td>%zu</td>", number);
 
   switch (t.type) {
@@ -302,37 +265,22 @@ static void trans_html(FILE *fp, size_t number, const char *iso, const struct tr
   fprintf(fp, "</tr>");
 }
 
-void route_index_html(FILE *fp, const char *prev, const struct route *route, const char *next) {
+static void route_page_html(FILE *fp, const struct route *route, const char *prev, const char *next) {
   fprintf(
     fp,
-    "<!DOCTYPE html>"
-    "<html lang=\"en\">"
-    HTML_HEAD(HTML_TITLE("%s - transportation - RaspBella"))
-    "<body>"
-    "<h1><a href=\"/\">home</a></h1>",
+    OPEN HEAD(TITLE("%s - transportation - RaspBella"))
+    "<body><h1><a href=\"/\">home</a></h1>",
     route->iso
   );
 
   if (prev) {
-    fprintf(
-      fp,
-      "<h1><a href=\"/%s\">prev</a></h1>",
-      prev
-    );
+    fprintf(fp, "<h1><a href=\"/%s\">prev</a></h1>", prev);
   }
 
-  fprintf(
-    fp,
-    "<h1><u>%s</u></h1>",
-    route->iso
-  );
+  fprintf(fp, "<h1><u>%s</u></h1>", route->iso);
 
   if (next) {
-    fprintf(
-      fp,
-      "<h1><a href=\"/%s\">next</a></h1>",
-      next
-    );
+    fprintf(fp, "<h1><a href=\"/%s\">next</a></h1>", next);
   }
 
   info(fp, route);
@@ -340,8 +288,7 @@ void route_index_html(FILE *fp, const char *prev, const struct route *route, con
   if (route->count) {
     fprintf(
       fp,
-      "<table>"
-      "<tr>"
+      "<table><tr>"
       "<th>#</th>"
       "<th>From</th>"
       "<th>To</th>"
@@ -354,10 +301,35 @@ void route_index_html(FILE *fp, const char *prev, const struct route *route, con
     }
   }
 
-  fprintf(
-    fp,
-    "</table>"
-    "</body>"
-    "</html>"
-  );
+  fprintf(fp, "</table></body></html>");
+}
+
+static void route_page(const size_t i) {
+  extern const struct route *routes[];
+  extern const size_t route_count;
+
+  char filename[] = "docs/yyyy-mm-dd/index.html";
+
+  memcpy(filename + sizeof("docs/") - 1, routes[i]->iso, sizeof("yyyy-mm-dd") - 1);
+
+  const char *prev = i == 0         ? NULL : routes[i - 1]->iso;
+  const char *next = i == route_count - 1 ? NULL : routes[i + 1]->iso;
+
+  FILE *fp = die_on_error_fopen(filename, "w");
+
+  route_page_html(fp, routes[i], prev, next);
+
+  fclose(fp);
+}
+
+static void route_pages(void) {
+  extern const size_t route_count;
+
+  for (size_t i = 0; i < route_count; ++i) {
+    die_on_error_fork() ? route_page(i) : exit(EXIT_SUCCESS);
+  }
+}
+
+void write_html(void) {
+  die_on_error_fork() ? home_page() : route_pages();
 }

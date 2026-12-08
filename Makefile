@@ -22,6 +22,10 @@ $(BIN): $(OBJ)
 	@$(CC) $(CFLAGS) $^ -o $@
 	@echo "CC	$@"
 
+%.o: src/%.c
+	@$(CC) $(CFLAGS) -c $< -o $@
+	@echo "CC	$@"
+
 %.o: src/gen/%.c
 	@$(CC) $(CFLAGS) -c $< -o $@
 	@echo "CC	$@"

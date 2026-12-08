@@ -1,13 +1,29 @@
-#include <gen/json.h>
+#include <stdio.h>
+#include <helpers.h>
+#include <trans/trans.h>
 #include <trans/crs.h>
 
-void crs_index_json(FILE *fp) {
-  fprintf(fp, "{\"dbs\":[\"gb_nr\",\"iata\"]}");
+static void root(void) {
+  FILE *fp = die_on_error_fopen("docs/db/index.json", "w");
+
+  fprintf(fp, "{\"dbs\":[\"crs\",\"routes\"]}");
+
+  fclose(fp);
 }
 
-void crs_gb_nr_index_json(FILE *fp) {
+static void crs_root(void) {
+  FILE *fp = die_on_error_fopen("docs/db/crs/index.json", "w");
+
+  fprintf(fp, "{\"dbs\":[\"gb_nr\",\"iata\"]}");
+
+  fclose(fp);
+}
+
+static void gb_nr(void) {
   extern const struct crs crs_gb_nr[];
   extern const size_t crs_gb_nr_count;
+
+  FILE *fp = die_on_error_fopen("docs/db/crs/gb_nr/index.json", "w");
 
   fprintf(fp, "{");
 
@@ -20,11 +36,15 @@ void crs_gb_nr_index_json(FILE *fp) {
   }
 
   fprintf(fp, "}");
+
+  fclose(fp);
 }
 
-void crs_iata_index_json(FILE *fp) {
+static void iata(void) {
   extern const struct crs crs_iata[];
   extern const size_t crs_iata_count;
+
+  FILE *fp = die_on_error_fopen("docs/db/crs/iata/index.json", "w");
 
   fprintf(fp, "{");
 
@@ -37,6 +57,14 @@ void crs_iata_index_json(FILE *fp) {
   }
 
   fprintf(fp, "}");
+
+  fclose(fp);
+}
+
+static void crs_json(void) {
+  die_on_error_fork() ? crs_root()
+    : die_on_error_fork() ? gb_nr()
+    : iata();
 }
 
 static void bus_json(FILE *fp, const struct trans_bus b) {
@@ -133,13 +161,18 @@ static void route_json(FILE *fp, const struct route *r) {
   fprintf(fp, "}");
 }
 
-void routes_index_json(FILE *fp, size_t count, const struct route *routes[]) {
+static void routes_json(void) {
+  extern const struct route *routes[];
+  extern const size_t route_count;
+
+  FILE *fp = die_on_error_fopen("docs/db/routes/index.json", "w");
+
   fprintf(fp, "{");
 
-  if (count) {
+  if (route_count) {
     route_json(fp, routes[0]);
 
-    for (size_t i = 1; i < count; ++i) {
+    for (size_t i = 1; i < route_count; ++i) {
       fprintf(fp, ",");
 
       route_json(fp, routes[i]);
@@ -147,8 +180,12 @@ void routes_index_json(FILE *fp, size_t count, const struct route *routes[]) {
   }
 
   fprintf(fp, "}");
+
+  fclose(fp);
 }
 
-void index_json(FILE *fp) {
-  fprintf(fp, "{\"dbs\":[\"crs\",\"routes\"]}");
+void write_json(void) {
+  die_on_error_fork() ? root() 
+    : die_on_error_fork() ? crs_json()
+    : routes_json();
 }
