@@ -1,6 +1,6 @@
 CFLAGS=-Iinc -Wall -Wextra -Werror -Og -ggdb
 
-RSRC=$(wildcard src/routes/*.c)
+RSRC=$(wildcard src/route/*.c)
 ROBJ=$(notdir $(RSRC:.c=.o))
 
 CRS_SRC=$(wildcard src/crs/*.c)
@@ -30,7 +30,7 @@ $(BIN): $(OBJ)
 	@$(CC) $(CFLAGS) -c $< -o $@
 	@echo "CC	$@"
 
-%.o: src/routes/%.c
+%.o: src/route/%.c
 	@$(CC) $(CFLAGS) \
 		-include inc/trans/trans.h \
 		-D'ROUTE(INFO, ...)=const struct route route_$(subst -,_,$*) = {.iso = "$*", INFO, .count = sizeof((struct trans[]){__VA_ARGS__})/sizeof((const struct trans[]){__VA_ARGS__}[0]), .items = {__VA_ARGS__}};' \
