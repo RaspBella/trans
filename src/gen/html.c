@@ -96,7 +96,7 @@ static void home_page(void) {
     fp,
     OPEN HEAD(TITLE("transportation - RaspBella"))
     "<body><ul class=\"sidenav\">"
-    "<li><a href=\"/\">home</a></li>"
+    "<li><a class=\"active\" href=\"/\">home</a></li>"
     "<li><a href=\"/db\">db</a></li>"
     "<li><a href=\"/tww\">tww</a></li>"
     "</ul><div class=\"content\"><table><tr>"
