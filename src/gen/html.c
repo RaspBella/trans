@@ -95,11 +95,11 @@ static void home_page(void) {
   fprintf(
     fp,
     OPEN HEAD(TITLE("transportation - RaspBella"))
-    "<body><ul class=\"nav\">"
-    "<li><a href=\"db\">db</a></li>"
-    "<li><a href=\"tww\">tww</a></li>"
-    "<li id=\"day\" style=\"display:none;\"></li>"
-    "</ul><table><tr>"
+    "<body><ul class=\"sidenav\">"
+    "<li><a href=\"/\">home</a></li>"
+    "<li><a href=\"/db\">db</a></li>"
+    "<li><a href=\"/tww\">tww</a></li>"
+    "</ul><div class=\"content\"><table><tr>"
     "<th>#</th>"
     "<th>Date</th>"
     "<th>Info</th>"
@@ -111,7 +111,7 @@ static void home_page(void) {
       fp,
       "<tr>"
       "<td>%zu</td>"
-      "<td><a href=\"%s\">%s</a></td>"
+      "<td><a href=\"/%s\">%s</a></td>"
       "<td>",
       i + 1,
       routes[i]->iso, routes[i]->iso
@@ -122,32 +122,7 @@ static void home_page(void) {
     fprintf(fp, "</td></tr>");
   }
 
-  fprintf(
-    fp,
-    "</table></body><script>"
-    "fetch('/db/routes')"
-    ".then(res => res.json())"
-    ".then(data => {"
-    "const today = new Date().toISOString().substring(0, 10);"
-    "if (Object.hasOwn(data, today)) {"
-    "day.innerHTML=`<a href=\"${today}\">r = ${today}</a>`;"
-    "day.style.display=\"inline\";"
-    "}else {"
-    "const next = Object.keys(data)"
-    ".filter((day) => day > today)"
-    ".sort();"
-    "if (next.length > 0) {"
-    "day.innerHTML=`<a href=\"${next[0]}\">r = ${next[0]}</a>`;"
-    "day.style.display=\"inline\";"
-    "}else {"
-    "const prev = Object.keys(data)"
-    ".filter((day) => day < today)"
-    ".sort();"
-    "if (prev.length > 0) {"
-    "day.innerHTML=`<a href=\"${prev[prev.length - 1]}\">r = ${prev[prev.length - 1]}</a>`;"
-    "day.style.display=\"inline\";"
-    "}}}});</script></html>"
-  );
+  fprintf(fp, "</table></div></body></html>");
 
   fclose(fp);
 }
@@ -269,7 +244,10 @@ static void route_page_html(FILE *fp, const struct route *route, const char *pre
   fprintf(
     fp,
     OPEN HEAD(TITLE("%s - transportation - RaspBella"))
-    "<body><h1><a href=\"/\">home</a></h1>",
+    "<body><ul class=\"sidenav\">"
+    "<li><a href=\"/\">home</a></li>"
+    "<li><a href=\"/db\">db</a></li>"
+    "<li><a href=\"/tww\">tww</a></li></ul><div class=\"content\">",
     route->iso
   );
 
@@ -301,7 +279,7 @@ static void route_page_html(FILE *fp, const struct route *route, const char *pre
     }
   }
 
-  fprintf(fp, "</table></body></html>");
+  fprintf(fp, "</table></div></body></html>");
 }
 
 static void route_page(const size_t i) {

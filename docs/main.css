@@ -1,36 +1,6 @@
 body {
-  background-color: #b00b69;
-}
-
-a {
-  background-color: purple;
-  color: black;
-}
-
-a:hover {
-  background-color: cyan;
-}
-
-ul.nav {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-ul.nav li {
-  float: left;
-}
-
-ul.nav li a {
-  display: block;
-  text-align: center;
-  padding: 1em;
-  text-decoration: none;
-}
-
-table, th, td {
-  border: 0.1em solid;
+    background-color: #B00B69;
+    margin: 0;
 }
 
 table {
@@ -38,21 +8,82 @@ table {
 }
 
 th, td {
-  padding: 0.25em;
+  border: 1px solid #333;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: purple;
+}
+
+a {
+  color: black;
+}
+
+a.active {
+  background-color: purple;
+}
+
+a:hover:not(.active) {
+  background-color: pink;
+  color: black;
+}
+
+ul.sidenav {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  width: 25%;
+  background-color: #333;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+}
+
+ul.sidenav li a {
+  display: block;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+div.content {
+  margin-left: 25%;
+  padding: 1px 16px;
+  height: 1000px;
+}
+
+@media screen and (max-width: 900px) {
+  ul.sidenav {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  
+  ul.sidenav li a {
+    float: left;
+    padding: 15px;
+  }
+  
+  div.content {margin-left: 0;}
+}
+
+@media screen and (max-width: 400px) {
+  ul.sidenav li a {
+    text-align: center;
+    float: none;
+  }
 }
 
 .tags {
   list-style-type: none;
   padding: 0;
-  margin: 0;
-}
-
-.tag {
 }
 
 .tagtext {
   visibility: hidden;
-  position: absolute;
+  position: relative;
 }
 
 .tag:hover .tagtext {

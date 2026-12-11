@@ -1,9 +1,30 @@
-<script>
-  date = new Date();
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>tww - transportation - RaspBella</title>
+    <link rel="stylesheet" href="/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+  </head>
+  <body>
+    <ul class="sidenav">
+      <li><a href="/">home</a></li>
+      <li><a href="/db">db</a></li>
+      <li><a class="active" href="/tww">tww</a></li>
+    </ul>
+    <div class="content">
+      <h1 id="msg">
+    </div>
+  </body>
+  <script>
+    date = new Date();
 
-  date.setDate(date.getDate() + (7 * 12));
+    date.setDate(date.getDate() + (7 * 12));
 
-  msg = `12 weeks from now is ${date.toDateString()}`;
-
-  document.write(`<h1>${msg}</h1>`);
-</script>
+    msg.innerText = `12 weeks from now is ${date.toDateString()}`;
+  </script>
+</html>
