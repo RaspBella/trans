@@ -3,22 +3,6 @@
 #include <trans/trans.h>
 #include <trans/crs.h>
 
-static void root(void) {
-  FILE *fp = die_on_error_fopen("docs/db/index.json", "w");
-
-  fprintf(fp, "{\"dbs\":[\"crs\",\"routes\"]}");
-
-  fclose(fp);
-}
-
-static void crs_root(void) {
-  FILE *fp = die_on_error_fopen("docs/db/crs/index.json", "w");
-
-  fprintf(fp, "{\"dbs\":[\"gb_nr\",\"iata\"]}");
-
-  fclose(fp);
-}
-
 static void gb_nr(void) {
   extern const struct crs crs_gb_nr[];
   extern const size_t crs_gb_nr_count;
@@ -62,9 +46,7 @@ static void iata(void) {
 }
 
 static void crs_json(void) {
-  die_on_error_fork() ? crs_root()
-    : die_on_error_fork() ? gb_nr()
-    : iata();
+  die_on_error_fork() ? gb_nr() : iata();
 }
 
 static void bus_json(FILE *fp, const struct trans_bus b) {
@@ -185,7 +167,5 @@ static void routes_json(void) {
 }
 
 void write_json(void) {
-  die_on_error_fork() ? root() 
-    : die_on_error_fork() ? crs_json()
-    : routes_json();
+  die_on_error_fork() ? crs_json() : routes_json();
 }

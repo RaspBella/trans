@@ -1,8 +1,8 @@
 *.o
 *.so
-gen
-!inc/gen
-!src/gen
+/gen
 docs/index.html
 docs/????-??-??
-docs/db
+gb_nr
+iata
+routes

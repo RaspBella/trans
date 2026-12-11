@@ -55,5 +55,5 @@ routes.o: src/routes.c $(ROBJ)
 	@echo "CC	$@"
 
 clean:
-	@rm -rf $(BIN) $(OBJ) $(SHARED) docs/index.html docs/db docs/????-??-??
+	@rm -rf $(BIN) $(OBJ) $(SHARED) docs/index.html docs/????-??-?? docs/db/crs/gb_nr docs/db/crs/iata docs/db/routes
 	@echo clean
