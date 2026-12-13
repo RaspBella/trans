@@ -171,6 +171,17 @@ static void bus_html(FILE *fp, const char *from, const char *to, struct trans_bu
 }
 
 static void train_html(FILE *fp, const char *iso, const char *from, const char *to, const struct trans_train t) {
+  // rtt when it splits can change the iso date bc guh
+  const char *rtt_iso;
+
+  if (!strcmp(iso, "2026-12-13") && !strcmp(t.id, "C01071")) {
+    rtt_iso = "2026-12-14";
+  }
+
+  else {
+    rtt_iso = iso;
+  }
+
   fprintf(
     fp,
     "<td>%s(%s)</td>"
@@ -184,7 +195,7 @@ static void train_html(FILE *fp, const char *iso, const char *from, const char *
     train_station(to), to,
     t.id,
     TRAINSPLIT_FMT_ARG(t.id, iso),
-    RTT_FMT_ARG(t.id, iso)
+    RTT_FMT_ARG(t.id, rtt_iso)
   );
 }
 
