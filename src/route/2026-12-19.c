@@ -4,5 +4,6 @@ ROUTE(
   train("G06413", "HYM", "PRE"),
   train("Y45943", "PRE", "MAN"),
   bt(BT_JOURNEY, 978707045, "Manchester Piccadilly", "Plymouth Grove"),
+  bt(BT_JOURNEY, 978901547, "Plymouth Grove", "Manchester Piccadilly"),
   train("W09284", "MAN", "LAN"),
 )
